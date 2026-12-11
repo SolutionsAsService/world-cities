@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Checks that the site is Shadw/Vercel-configured, every printed figure matches the CSV, and the palette holds. Exit 1 on any failure."""
 import csv, json, os, re, sys, itertools, collections
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import palette as P
-from continents import CONTINENT_OF
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, ROOT)
+import cities.palette as P
+from cities.continents import CONTINENT_OF
 bad = []
 def need(ok, msg):
     if not ok: bad.append(msg)

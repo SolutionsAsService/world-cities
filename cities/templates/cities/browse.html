@@ -1,0 +1,13 @@
+{% extends "cities/base.html" %}
+{% block bodyclass %}browsep{% endblock %}
+{% block main %}<section class="pagehead"><div class="wrap"><h1>Browse</h1>
+<form class="ctl" onsubmit="return false" role="search"><div class="f f-q"><label for="q">City name</label><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Zürich, 東京, Santa…"></div>
+<div class="f f-c"><label for="country">Country</label><select id="country"><option value="">All countries</option></select></div>
+<div class="f"><label for="region">Region (choose a country first)</label><select id="region" disabled><option value="">All regions</option></select></div>
+<div class="f"><label for="sort">Sort</label><select id="sort"><option value="name">City name</option><option value="country">Country</option><option value="region">Region</option><option value="id">GeoNames id</option></select></div></form>
+<div class="chips" id="chips" role="group" aria-label="Continents"></div>
+<p class="sum" id="sum" aria-live="polite">Loading cities…</p></div></section>
+<section class="results"><div class="wrap"><ol class="rows" id="rows"></ol>
+<div class="more"><button id="more" type="button" hidden>Show 100 more</button><button id="csv" type="button" class="ghost" hidden>Download these as CSV</button><button id="reset" type="button" class="ghost" hidden>Clear filters</button></div>
+<noscript><p>The browser needs JavaScript. The full list is <a href="data/world-cities.csv">world-cities.csv</a>.</p></noscript></div></section>{% endblock %}
+{% block scripts %}<script src="assets/common.js"></script><script src="assets/browse.js"></script>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "cities/base.html" %}
+{% block bodyclass %}namesp{% endblock %}
+{% block main %}<section class="pagehead dark"><div class="wrap"><h1>Names</h1><p>A name is not an identity: {{ shared }} rows share a name with another city. Use <code>geonameid</code> to tell them apart.</p>
+<form class="nmq" onsubmit="return false"><label for="q">Look up a name</label><input id="q" type="search" autocomplete="off" placeholder="e.g. Springfield" enterkeyhint="search"><p id="out" aria-live="polite"></p><ul id="hits"></ul></form></div></section>
+<section class="band names"><div class="wrap"><h2>The {{ n_top }} most shared names <small>bar colour: continent of the name’s most common country</small></h2><ol class="atl">{% for r in rows %}<li class="c-{{ r.cslug }}"><a href="browse#q={{ r.q }}"><span class="nm">{{ r.name }}</span><span class="bar"><i style="width:{{ r.w }}%"></i></span><span class="num">×{{ r.n }}</span><span class="rg" title="{{ r.ncountries }}">{{ r.abbr }}</span></a></li>{% endfor %}</ol></div></section>{% endblock %}
+{% block scripts %}<script src="assets/common.js"></script><script src="assets/names.js"></script>{% endblock %}

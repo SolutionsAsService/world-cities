@@ -1,0 +1,10 @@
+{% extends "cities/base.html" %}
+{% block head %}<script type="application/ld+json">{{ ld_json|safe }}</script>{% endblock %}
+{% block bodyclass %}home{% endblock %}
+{% block main %}<section class="hero"><div class="wrap"><h1><span>{{ N }} cities.</span> <span>{{ n_countries }} countries.</span> <span class="lit">Drawn from the list.</span></h1>
+<div class="stage"><div class="fig"><div class="chips">{% for c in chips %}<a class="chip c-{{ c.slug }}" href="browse#continent={{ c.q }}"><i></i><b>{{ c.name }}</b><span>{{ c.n }}</span></a>{% endfor %}</div>{{ svg_wide|safe }}{{ svg_tall|safe }}<p class="key"><i></i> One light = 40 listed cities. Area = listed cities, not population. Select a country to browse it. <a href="atlas">Every country’s count: Atlas</a>.</p></div>
+<nav class="topics" aria-label="Sections">
+<a href="browse" class="tp"><svg viewBox="0 0 84 18" aria-hidden="true">{{ glyph_browse|safe }}</svg><b>Browse</b><strong>{{ N }}</strong><span>cities. Search, filter, export.</span></a>
+<a href="atlas" class="tp"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">{{ glyph_atlas|safe }}</svg><b>Atlas</b><strong>{{ n_countries }}</strong><span>countries, {{ n_regions }} regions. {{ top_country }} leads with {{ top_country_n }}.</span></a>
+<a href="names" class="tp"><svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true">{{ glyph_names|safe }}</svg><b>Names</b><strong>×{{ top_name_n }}</strong><span>“{{ top_name }}” is the most shared name: {{ top_name_n }} cities, {{ top_name_countries }}.</span></a>
+<a href="about" class="tp"><svg viewBox="0 0 100 10" aria-hidden="true"><rect y="1" width="100" height="1.5" fill="#fff7d6"/><rect y="4.2" width="76" height="1.5" fill="#fff7d6" fill-opacity=".7"/><rect y="7.4" width="52" height="1.5" fill="#fff7d6" fill-opacity=".45"/></svg><b>About</b><strong>CC BY</strong><span>4 columns from GeoNames, rebuilt monthly.</span></a></nav></div></div></section>{% endblock %}

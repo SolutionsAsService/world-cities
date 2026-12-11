@@ -25,12 +25,14 @@ Column definitions and types are in `datapackage.json`.
 
 ## Site
 
-A static site for browsing the data lives in `site/` and is served at <https://world-cities.shadw.app> (Shadw and Vercel, no build step on the host).
+A Django project renders a site for browsing the data, served at <https://world-cities.shadw.app>.
 
-* `site/` is committed output. Do not edit it by hand.
-* `python3 _src/build.py` regenerates it from `data/world-cities.csv` (continents come from `_src/continents.py`).
-* `python3 _src/check.py` checks the Shadw/Vercel files, every printed figure against the CSV, and the palette contrast.
-* `_src/og.py` re-renders the social card (`site/assets/og.png`).
+* `cities/` is the app: `services.py` computes every figure and the treemap from `data/world-cities.csv`, `views.py` and `templates/cities/` render the pages, `static/` holds the CSS and JS, and `continents.py` is the hand-kept continent table.
+* `worldcities/` holds the settings and URLs. There is no database.
+* Run it: `pip install -r requirements.txt && python3 manage.py runserver`.
+* `python3 manage.py build_static` renders every page into `site/`. `site/` is committed output and is what Shadw and Vercel serve as plain static files, with no build step on the host. Do not edit it by hand.
+* `python3 manage.py test` smoke-tests the pages; `python3 _src/check.py` checks the Shadw/Vercel files, every printed figure against the CSV, links and palette contrast.
+* `python3 _src/og.py` re-renders the social card (`site/assets/og.png`) from `_src/og.svg`, which `build_static` writes.
 
 ## Data sources
 
