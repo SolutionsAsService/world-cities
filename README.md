@@ -23,6 +23,15 @@ Column definitions and types are in `datapackage.json`.
 * The name of a city is not unique within a country and subcountry. Some combinations of `country`, `subcountry` and `name` appear more than once. Use `geonameid` to identify a city.
 * `country` uses the ISO names, which are not always the everyday names. For example Vatican City is `Holy See (Vatican City State)`.
 
+## Site
+
+A static site for browsing the data lives in `site/` and is served at <https://world-cities.shadw.app> (Shadw and Vercel, no build step on the host).
+
+* `site/` is committed output. Do not edit it by hand.
+* `python3 _src/build.py` regenerates it from `data/world-cities.csv` (continents come from `_src/continents.py`).
+* `python3 _src/check.py` checks the Shadw/Vercel files, every printed figure against the CSV, and the palette contrast.
+* `_src/og.py` re-renders the social card (`site/assets/og.png`).
+
 ## Data sources
 
 * [GeoNames][geonames]: a list of worldwide place names. This repository uses two of its files, [cities15000.zip][cities] (the cities) and [admin1CodesASCII.txt][admin1] (the names of the first-level regions). Licence: [Creative Commons Attribution 4.0 International][cc-by] (see [License](#license)).
